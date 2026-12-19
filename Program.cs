@@ -73,7 +73,12 @@ builder.Services.AddAuthentication(options =>
 
 var app = builder.Build();
 
-await DbSeeder.SeedAdminUser(app.Services, app.Configuration);
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
+    await DbSeeder.SeedAdminUser(dbContext, app.Configuration);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
