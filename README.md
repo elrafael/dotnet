@@ -57,11 +57,8 @@ This project uses a connection string named "DefaultConnection" from configurati
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=app.db"
 ```
 
-After changing user-secrets, restart the running dotnet process so the new connection string (and other secrets) are loaded. If migrations haven't been applied yet, run:
+After changing user-secrets, restart the running dotnet process so the new connection string (and other secrets) are loaded. On startup, the application automatically applies pending EF Core migrations before seeding the admin user. This also creates the SQLite database file when it does not exist, so deployment does not require running `dotnet ef database update` separately.
 
-```bash
-# apply EF Core migrations to create the SQLite database file
-dotnet ef database update
-```
+The application must have permission to create and write to the database file and its containing directory.
 
 Note: If you prefer a different database (Postgres, SQL Server), set the appropriate connection string and provider in the project.

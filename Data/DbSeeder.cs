@@ -5,11 +5,8 @@ namespace dotnet.Data;
 
 public static class DbSeeder
 {
-  public static async Task SeedAdminUser(IServiceProvider serviceProvider, IConfiguration configuration)
+  public static async Task SeedAdminUser(AppDbContext context, IConfiguration configuration)
   {
-    using var scope = serviceProvider.CreateScope();
-    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
     var adminEmail = configuration["AdminUser:Email"];
     var adminPassword = configuration["AdminUser:Password"];
 
